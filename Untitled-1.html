@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Listing Filter</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    h2 {
+      color: #333;
+    }
+
+    select {
+      padding: 8px;
+      margin-bottom: 20px;
+      border-radius: 5px;
+    }
+
+    .product {
+      border: 1px solid #ccc;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      width: 250px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>🛍 Product Listing</h2>
+
+  <!-- Category Dropdown -->
+  <label for="category">Filter by Category:</label>
+  <select id="category">
+    <option value="All">All</option>
+    <option value="Stationery">Stationery</option>
+    <option value="Bags">Bags</option>
+    <option value="Electronics">Electronics</option>
+  </select>
+
+  <!-- Product Container -->
+  <div id="product-list"></div>
+
+  <script>
+    // Predefined products
+    const products = [
+      { name: "Notebook", price: 50, category: "Stationery" },
+      { name: "Pen", price: 10, category: "Stationery" },
+      { name: "Laptop Bag", price: 1200, category: "Bags" },
+      { name: "Mouse", price: 300, category: "Electronics" },
+      { name: "Headphones", price: 800, category: "Electronics" },
+    ];
+
+    const productList = document.getElementById("product-list");
+    const categorySelect = document.getElementById("category");
+
+    // Function to display products
+    function displayProducts(filteredProducts) {
+      productList.innerHTML = "";
+      filteredProducts.forEach((product) => {
+        const div = document.createElement("div");
+        div.className = "product";
+        div.innerHTML = `
+          <strong>${product.name}</strong><br>
+          ₹${product.price}<br>
+          <em>${product.category}</em>
+        `;
+        productList.appendChild(div);
+      });
+    }
+
+    // Initial display (all products)
+    displayProducts(products);
+
+    // Filter products when category changes
+    categorySelect.addEventListener("change", () => {
+      const selected = categorySelect.value;
+      const filtered =
+        selected === "All"
+          ? products
+          : products.filter((p) => p.category === selected);
+      displayProducts(filtered);
+    });
+  </script>
+
+</body>
+</html>
